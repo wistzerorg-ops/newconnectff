@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Connect - Requisitos Oficiais</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: #050505; 
+            overflow: hidden; 
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: white;
+            animation: fadeInPage 1.2s ease-out;
+        }
+
+        /* Animação de Entrada */
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Animação de Saída (Igual ao anterior) */
+        .fade-exit {
+            opacity: 0;
+            transform: scale(1.1);
+            transition: all 0.8s ease-in-out;
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1b35 0%, #000 100%);
+        }
+
+        .overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .header-title {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #00f2ff;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+            border-bottom: 2px solid #00f2ff;
+            padding-bottom: 10px;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+            margin-bottom: 40px; /* Espaço para o botão */
+        }
+
+        .req-card {
+            background: rgba(0, 242, 255, 0.05);
+            border-left: 4px solid #00f2ff;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        .req-card:hover {
+            background: rgba(0, 242, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .req-card h3 {
+            color: #00f2ff;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .req-card p {
+            font-size: 1.05rem;
+            color: #e0e0e0;
+        }
+
+        /* BOTÃO AVANÇAR (Igual ao estilo anterior) */
+        .btn-advance {
+            padding: 15px 50px;
+            background: transparent;
+            color: #00f2ff;
+            border: 2px solid #00f2ff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+            z-index: 10;
+        }
+
+        .btn-advance:hover {
+            background: #00f2ff;
+            color: #000;
+            box-shadow: 0 0 30px #00f2ff;
+            transform: translateY(-3px);
+        }
+
+        .footer-decor {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            opacity: 0.4;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="overlay" id="content-area">
+        <h2 class="header-title">Protocolo de Recrutamento</h2>
+
+        <div class="requirements-grid">
+            <div class="req-card">
+                <h3>Critério de Maturidade</h3>
+                <p>Mínimo de 15 anos de idade.</p>
+            </div>
+            <div class="req-card">
+                <h3>Comprometimento Tático</h3>
+                <p>Disponibilidade imediata para convocações.</p>
+            </div>
+            <div class="req-card">
+                <h3>Comunicação Ativa</h3>
+                <p>Obrigatoriedade de áudio limpo e call constante.</p>
+            </div>
+            <div class="req-card">
+                <h3>Desempenho Técnico</h3>
+                <p>Nível competitivo de gameplay e visão de jogo.</p>
+            </div>
+            <div class="req-card">
+                <h3>Flexibilidade de Horários</h3>
+                <p>Ampla disponibilidade para competições.</p>
+            </div>
+            <div class="req-card">
+                <h3>Conduta Ética</h3>
+                <p>Respeito à hierarquia e integridade do grupo.</p>
+            </div>
+        </div>
+
+        <button class="btn-advance" onclick="nextStep()">Avançar</button>
+
+        <div class="footer-decor">New Connect - System Online</div>
+    </div>
+
+    <script>
+        // Função de transição de saída
+        function nextStep() {
+            const content = document.getElementById('content-area');
+            content.classList.add('fade-exit');
+            
+            setTimeout(() => {
+                // Aqui você coloca o destino final (ex: link do whatsapp ou outra página)
+                window.location.href = 'final.html'; 
+            }, 800);
+        }
+
+        // Lógica do Fundo Animado
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        function init() {
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: Math.random() * 0.4 - 0.2,
+                    vy: Math.random() * 0.4 - 0.2,
+                    size: Math.random() * 1.5 + 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(0, 242, 255, 0.5)";
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            init();
+        });
+
+        init(); animate();
+    </script>
+</body>
+</html>

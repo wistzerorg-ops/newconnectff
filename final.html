@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Connect - Recrutamento Oficial</title>
+    <style>
+        /* Estilos Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: #050505; 
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: white;
+            animation: fadeInPage 1.2s ease-out;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Canvas de Fundo */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1b35 0%, #000 100%);
+        }
+
+        /* Layout do Formulário */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .form-card {
+            background: rgba(0, 242, 255, 0.03);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+        }
+
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #00f2ff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #00f2ff;
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        input:focus, select:focus {
+            border-color: #00f2ff;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        option {
+            background: #0a1b35;
+            color: white;
+        }
+
+        /* Botão Enviar */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            margin-top: 15px;
+            background: transparent;
+            color: #00f2ff;
+            border: 2px solid #00f2ff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn-submit:hover {
+            background: #00f2ff;
+            color: #000;
+            box-shadow: 0 0 30px #00f2ff;
+        }
+
+        /* Scrollbar Estilizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #00f2ff; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="container">
+        <div class="form-card">
+            <h2>Ficha de Alistamento</h2>
+            
+            <form id="guildForm">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Idade</label>
+                    <input type="number" id="idade" placeholder="Ex: 17" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Número do WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nick no Free Fire</label>
+                    <input type="text" id="nick" placeholder="Ex: NC_NOME" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Disponibilidade</label>
+                    <select id="disponibilidade" required>
+                        <option value="" disabled selected>Selecione o período</option>
+                        <option value="Manhã">Manhã</option>
+                        <option value="Tarde">Tarde</option>
+                        <option value="Noite">Noite</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual Sua Preferência?</label>
+                    <select id="preferencia" required>
+                        <option value="" disabled selected>Selecione o modo</option>
+                        <option value="X4">X4</option>
+                        <option value="Mapa Aberto">Mapa Aberto</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual Sua Função?</label>
+                    <select id="funcao" required>
+                        <option value="" disabled selected>Selecione sua função</option>
+                        <option value="Rush">Rush</option>
+                        <option value="Suporte">Suporte</option>
+                        <option value="Granadeiro">Granadeiro</option>
+                        <option value="Full Gás">Full Gás</option>
+                        <option value="Rush 2">Rush 2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual Sua Plataforma?</label>
+                    <select id="plataforma" required>
+                        <option value="" disabled selected>Selecione seu hardware</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Emulador">Emulador</option>
+                        <option value="Mobilador">Mobilador</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Candidatura</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÃO DO DISCORD ---
+        document.getElementById('guildForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // COLOQUE O SEU LINK DE WEBHOOK ABAIXO
+            const webhookURL = "https://discord.com/api/webhooks/1473388515357098045/l6JYWf2d_zfnAahXlOIlXtsi6567iuenqzxnVGwqrvKKvkWbzjkMIX2t-aAWQButOWaA";
+
+            const dados = {
+                nome: document.getElementById('nome').value,
+                idade: document.getElementById('idade').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                nick: document.getElementById('nick').value,
+                disponibilidade: document.getElementById('disponibilidade').value,
+                preferencia: document.getElementById('preferencia').value,
+                funcao: document.getElementById('funcao').value,
+                plataforma: document.getElementById('plataforma').value
+            };
+
+            const corpoMensagem = {
+                username: "Recrutador New Connect",
+                embeds: [{
+                    title: "🚀 Nova Candidatura Recebida!",
+                    color: 62207,
+                    fields: [
+                        { name: "👤 Nome", value: dados.nome, inline: true },
+                        { name: "🎂 Idade", value: dados.idade, inline: true },
+                        { name: "📱 WhatsApp", value: dados.whatsapp, inline: true },
+                        { name: "🎮 Nick FF", value: dados.nick, inline: true },
+                        { name: "⏰ Disponibilidade", value: dados.disponibilidade, inline: true },
+                        { name: "🎯 Preferência", value: dados.preferencia, inline: true },
+                        { name: "⚔️ Função", value: dados.funcao, inline: true },
+                        { name: "💻 Plataforma", value: dados.plataforma, inline: true }
+                    ],
+                    footer: { text: "New Connect - Sistema de Elite" },
+                    timestamp: new Date()
+                }]
+            };
+
+            fetch(webhookURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(corpoMensagem)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('✅ Candidatura enviada com sucesso! Fique atento ao seu WhatsApp.');
+                    document.getElementById('guildForm').reset();
+                } else {
+                    alert('❌ Erro no envio. Verifique o link do Webhook.');
+                }
+            })
+            .catch(error => alert('❌ Falha na conexão.'));
+        });
+
+        // --- ANIMAÇÃO DAS PARTÍCULAS ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        function init() {
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: Math.random() * 0.4 - 0.2,
+                    vy: Math.random() * 0.4 - 0.2,
+                    size: Math.random() * 1.5 + 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(0, 242, 255, 0.4)";
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            init();
+        });
+
+        init(); animate();
+    </script>
+</body>
+</html>
